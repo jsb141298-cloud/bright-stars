@@ -49,6 +49,7 @@ label{display:block;font-weight:700;margin-bottom:.25rem}input[type=text],input[
 .alt{background:var(--pale);border-radius:14px;padding:1rem;margin-top:1rem}
 footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a{color:var(--gold)}footer p{max-width:none;margin:.3rem 0}
 .float{position:fixed;right:1rem;bottom:1rem;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cc{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--navy);box-shadow:0 -4px 18px rgba(0,0,0,.25);padding:1rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap}.cc p{margin:0;max-width:60ch;font-size:.95rem}.ccb{display:flex;gap:.6rem}.cc[hidden]{display:none}body.ccOn .float{display:none}
 </style>
 </head>
 <body>
@@ -103,8 +104,9 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 <footer><div class="wrap">
 <p><strong>Bright Stars Learning</strong>, Hayes, West London</p>
 <p><a href="tel:+447810814257">07810 814257</a> &middot; <a href="mailto:info@brightstarslearning.co.uk">info@brightstarslearning.co.uk</a></p>
-<details style="background:transparent;box-shadow:none;padding:0;margin:.6rem 0"><summary>Privacy and cookies</summary><p>We use your name, mobile number and answers only to respond to your tuition enquiry. We do not ask for your child’s name or your email, and we do not sell your details. Ask us to delete them at any time. This site sets no tracking or advertising cookies; fonts load from Google Fonts.</p></details>
-<p>&copy; <span id="yr">2026</span> Bright Stars Learning</p></div></footer>
+<details style="background:transparent;box-shadow:none;padding:0;margin:.6rem 0"><summary>Privacy and cookies</summary><p>We use your name, mobile number and answers only to respond to your tuition enquiry. We do not ask for your child’s name or your email, and we do not sell your details. Ask us to delete them at any time. Fonts load from Google Fonts. If you click Accept on our cookie banner, we also use the Google tag, which sets advertising cookies to measure whether people who clicked our ads go on to complete our questionnaire. If you click Decline, no advertising cookies are set. You can change your choice any time with Cookie settings in the footer.</p></details>
+<p>&copy; <span id="yr">2026</span> Bright Stars Learning &middot; <a href="#" id="ccOpen">Cookie settings</a></p></div></footer>
+<div id="cc" class="cc" role="dialog" aria-label="Cookie preferences" hidden><p>We would like to use Google advertising cookies to measure how well our ads work. They are optional and off unless you accept. See Privacy and cookies in the footer.</p><div class="ccb"><button type="button" class="btn gold" id="ccY">Accept</button><button type="button" class="btn line" id="ccN">Decline</button></div></div>
 <a class="btn gold float" id="wa3" target="_blank" rel="noopener">Message us on WhatsApp</a>
 
 <script type="module">
@@ -119,6 +121,13 @@ $("#ptable").innerHTML=rows.map(([l,t,h])=>`<tr><td>${l}</td><td>${money(t)}</td
 
 const T=CONFIG.trust||{},tl=[];if(T.dbsChecked)tl.push("Enhanced DBS checked");if(T.insured)tl.push("Fully insured");
 if(T.tutorName||T.tutorBio||tl.length){$("#about").hidden=false;$("#abt").textContent=T.tutorName?"Meet "+T.tutorName:"Your tutor";$("#abp").textContent=T.tutorBio||"";tl.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("#abl").append(li)})}
+const GT=CONFIG.googleTagId,CV=CONFIG.adsConversion;let tagOn=false;
+function loadTag(){if(tagOn||!GT)return;tagOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+encodeURIComponent(GT);document.head.append(s)}
+const getP=()=>{try{return localStorage.getItem("bs_cc")}catch(e){return null}},setP=v=>{try{localStorage.setItem("bs_cc",v)}catch(e){}};
+function ccShow(on){$("#cc").hidden=!on;document.body.classList.toggle("ccOn",on)}
+if(getP()==="yes")loadTag();else if(!getP())ccShow(true);
+$("#ccY").onclick=()=>{setP("yes");ccShow(false);loadTag()};$("#ccN").onclick=()=>{setP("no");ccShow(false)};
+$("#ccOpen").onclick=e=>{e.preventDefault();ccShow(true)};
 const A={year:null,subjects:[],goal:null,freq:null}, box=$("#box"); let step=0;
 const goalOpts=()=>{const y=A.year,o=[["confidence","Build confidence and strengthen foundations"],["catchup","Catch up with areas they are finding difficult"],["ahead","Improve understanding and get ahead"],["homework","Help with homework"]];
  if(y>=3)o.splice(3,0,["reading","Improve reading and writing"]);
@@ -147,7 +156,7 @@ function contact(){
  $("#back").onclick=()=>{step--;draw()};
  $("#cf").onsubmit=async e=>{e.preventDefault();const c={name:$("#n").value.trim(),phone:$("#p").value.replace(/[^\d+]/g,""),postcode:$("#pc").value.trim(),method:document.querySelector('[name=m]:checked').value,website:$("#hp").value};
   const er=box.querySelector(".err");if(c.name.length<2){er.textContent="Please enter your name.";return}if(!/^(\+44|0044|0)7\d{9}$/.test(c.phone)){er.textContent="Please enter a UK mobile number, for example 07xxx xxxxxx.";return}
-  const rec=recommend(A);show(rec,c);
+  const rec=recommend(A);show(rec,c);if(tagOn){window.dataLayer.push({event:"tuition_finder_completed"});if(CV)gtag("event","conversion",{send_to:CV})}
   try{const r=await fetch("/api/enquiry",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...c,answers:A})});$("#sv").textContent=r.ok?"Thank you. Your enquiry has been sent to us and we will be in touch soon.":"We couldn’t save your enquiry automatically. Please message us on WhatsApp and we’ll pick it up."}catch{$("#sv").textContent="We couldn’t save your enquiry automatically. Please message us on WhatsApp and we’ll pick it up."}};
 }
 function show(r,c){const p=r.price,yr=A.year===0?"Reception":"Year "+A.year,nm=c.name.replace(/[<>]/g,"");

@@ -11,6 +11,8 @@ export default {
   satsExamDate: null,        // e.g. "2027-05-10". null = assume 12 or more weeks remain
   // Fill these in when they are true. The "Your tutor" section only appears once something is set.
   trust: { tutorName: "", tutorBio: "", dbsChecked: false, insured: false },
+  googleTagId: "AW-18565924609",   // Google Ads tag. Only loads after a visitor clicks Accept on the cookie banner
+  adsConversion: "AW-18565924609/RPR5CIWWz8IdEIGO9pRF",             // paste the send_to value from Google Ads, format "AW-18565924609/<label>". Empty = no conversion is sent
   whatsapp: "447810814257",
   email: "info@brightstarslearning.co.uk"
 };
