@@ -3,13 +3,16 @@ import CONFIG from "./config.js";
 export { CONFIG };
 const r2 = n => Math.round(n * 100) / 100;
 
-export function priceFor(hours, weeks) {
-  const { packages: P, standalone: S, minRate } = CONFIG;
+export const MODES = ["online", "face"];
+export const modeOf = m => (m === "face" ? "face" : "online");   // "either" and anything unknown price as online
+
+export function priceFor(hours, weeks, mode = "online") {
+  const { packages: P, standalone: S } = CONFIG.prices[modeOf(mode)], { minRate } = CONFIG;
   const total = P[hours] ?? (hours > 0 && hours < 6 ? Math.floor(hours / 2) * S[2] + (hours % 2) * S[1] : null);
   if (total == null) throw new Error("Not a valid package size: " + hours);
   const rate = r2(total / hours);
   if (rate < minRate) throw new Error("Rate below minimum");
-  return { hours, total, rate, weekly: weeks ? r2(total / weeks) : null, monthly: weeks ? r2(total / weeks * 52 / 12) : null };
+  return { mode: modeOf(mode), hours, total, rate, weekly: weeks ? r2(total / weeks) : null, monthly: weeks ? r2(total / weeks * 52 / 12) : null };
 }
 
 const PRI = {
@@ -27,6 +30,7 @@ const PH = {
   E: [[1/3, "Establish the starting point with letter sounds and blending."], [2/3, "Build reading fluency, vocabulary and comprehension."], [1, "Consolidate, build confidence and agree next steps."]]
 };
 const NAMES = { A: "Confidence & Foundations", B: "Building Understanding & Getting Ahead", C: "Catch-up & Targeted Improvement", D: "Year 6 SATs Preparation", E: "Early Reading & Phonics", H: "Homework Support & Confidence" };
+export const FORMATS = { online: "Online", face: "Face-to-face", either: "Not sure yet" };
 const GOALS = { confidence: "Build confidence and strengthen foundations", catchup: "Catch up with areas they are finding difficult", ahead: "Improve understanding and get ahead", sats: "Prepare for SATs", reading: "Improve reading and writing", homework: "Help with homework" };
 
 function phases(t, weeks) {
@@ -40,7 +44,7 @@ function phases(t, weeks) {
 }
 
 export function recommend(a, today = new Date()) {
-  const y = Number(a.year); let subs = [...a.subjects]; const both = subs.length === 2;
+  const y = Number(a.year), mode = modeOf(a.mode), other = mode === "face" ? "online" : "face"; let subs = [...a.subjects]; const both = subs.length === 2;
   let type, weeks, hpw, note = "";
   if (a.goal === "reading") { subs = ["English"]; type = y <= 2 ? "E" : "A"; weeks = 6; hpw = 1; }
   else if (a.goal === "sats" && y === 6) {
@@ -67,16 +71,16 @@ export function recommend(a, today = new Date()) {
     reading: "Targeted English sessions build fluency and confidence without unrelated content."
   }[a.goal];
   const freqWords = { once: "once a week", twice: "twice a week", flexible: "a flexible arrangement" }[a.freq];
-  const mk = (h, w) => ({ weeks: w, hpw: h, hours: w * h, price: priceFor(w * h, w) });
+  const mk = (h, w) => ({ weeks: w, hpw: h, hours: w * h, price: priceFor(w * h, w, mode) });
   let alt = null;
   if (a.freq === "once" && hpw === 2 && hours <= 24) alt = mk(1, hours);
   if (a.freq === "twice" && hpw === 1) alt = mk(2, hours / 2);
   const rec = {
-    answers: a, type, name, subjects: subs, weeks, hpw, visits: hpw, visitLength: 1, hours, note,
-    price: priceFor(hours, weeks), priorities, phases: phases(type, weeks), why, alt,
-    requested: `You asked for ${freqWords}.` + (alt && hpw === 2 ? ` We recommend ${hpw} hours a week (two one-hour visits). If that does not suit you, the same hours can run once a week over ${alt.weeks} weeks.` : alt ? ` The same hours can be completed sooner with two visits a week over ${alt.weeks} weeks.` : ""),
-    includes: ["Face-to-face one-to-one lessons", "A planned programme matched to your child's year group", "Regular updates for parents", "Free 15-minute parent call before you commit"],
-    travel: CONFIG.travelCharge, disclaimer: "Your indicative tuition estimate: subject to confirmation of the final tuition arrangement and availability."
+    answers: a, mode, type, name, subjects: subs, weeks, hpw, visits: hpw, visitLength: 1, hours, note,
+    price: priceFor(hours, weeks, mode), otherPrice: priceFor(hours, weeks, other), priorities, phases: phases(type, weeks), why, alt,
+    requested: `You asked for ${freqWords}.` + (alt && hpw === 2 ? ` We recommend ${hpw} hours a week (two one-hour lessons). If that does not suit you, the same hours can run once a week over ${alt.weeks} weeks.` : alt ? ` The same hours can be completed sooner with two lessons a week over ${alt.weeks} weeks.` : ""),
+    includes: [mode === "face" ? "Face-to-face one-to-one lessons at home" : "Live one-to-one lessons in our online classroom", "A planned programme matched to your child's year group", "Regular updates for parents", "Free 15-minute parent call before you commit"],
+    travel: mode === "face" ? CONFIG.travelCharge : null, disclaimer: "Your indicative tuition estimate: subject to confirmation of the final tuition arrangement and availability."
   };
   return rec;
 }
@@ -84,9 +88,10 @@ export function recommend(a, today = new Date()) {
 const intl = p => String(p).replace(/[^\d]/g, "").replace(/^0044/, "44").replace(/^0/, "44");
 export const summaryText = (rec, c) => [
   `New Tuition Finder enquiry`, `Parent: ${c.name}`, `Mobile: ${c.phone}`, `Message on WhatsApp: https://wa.me/${intl(c.phone)}`, `Call: tel:+${intl(c.phone)}`, `Postcode: ${c.postcode || "not given"}`, `Preferred contact: ${c.method}`, ``,
-  `Year: ${rec.answers.year === 0 ? "Reception" : "Year " + rec.answers.year}`, `Subjects: ${rec.subjects.join(" and ")}`, `Goal: ${GOALS[rec.answers.goal]}`, `Requested frequency: ${rec.answers.freq}`, ``,
+  `Year: ${rec.answers.year === 0 ? "Reception" : "Year " + rec.answers.year}`, `Subjects: ${rec.subjects.join(" and ")}`, `Goal: ${GOALS[rec.answers.goal]}`, `Requested frequency: ${rec.answers.freq}`, `Lesson format: ${FORMATS[rec.answers.mode] || "Not given"}`, ``,
   `Recommended: ${rec.name}`, `${rec.weeks} weeks, ${rec.hpw} hour(s) a week, ${rec.hours} hours in total`,
-  `Total £${rec.price.total} (£${rec.price.rate}/hour), about £${rec.price.weekly} a week, £${rec.price.monthly} monthly equivalent`,
+  `${CONFIG.modeNames[rec.price.mode]}: total £${rec.price.total} (£${rec.price.rate}/hour), about £${rec.price.weekly} a week, £${rec.price.monthly} monthly equivalent`,
+  `${CONFIG.modeNames[rec.otherPrice.mode]} for comparison: £${rec.otherPrice.total} (£${rec.otherPrice.rate}/hour)`,
   ...(rec.alt ? [`Alternative: ${rec.alt.hpw} hour(s) a week over ${rec.alt.weeks} weeks`] : []), ``,
   ...Object.entries(rec.priorities).map(([s, p]) => `${s}: ${p.join(", ")}`), ``, ...rec.phases.map(p => `${p.weeks}: ${p.text}`)
 ].join("\n");

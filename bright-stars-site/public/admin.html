@@ -17,6 +17,7 @@ button{background:#FFBD45;font-weight:700;cursor:pointer}.note{color:#587186;fon
 const Y=["Reception","Year 1","Year 2","Year 3","Year 4","Year 5","Year 6"];
 const G={confidence:"Build confidence and strengthen foundations",catchup:"Catch up with areas they find difficult",ahead:"Improve understanding and get ahead",sats:"Prepare for SATs",reading:"Improve reading and writing",homework:"Help with homework"};
 const F={once:"Once a week",twice:"Twice a week",flexible:"Flexible"};
+const M={online:"Online",face:"Face-to-face",either:"Not sure yet"};
 const $=id=>document.getElementById(id);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function field(box,k,v){const d=el("div");d.append(el("div","k",k),el("div","",v==null||v===""?"-":String(v)));box.append(d)}
@@ -31,7 +32,7 @@ $("go").onclick=async()=>{
       const g=el("div","grid");c.append(g);
       field(g,"Mobile",r.phone);field(g,"Preferred contact",r.contact);field(g,"Postcode",r.postcode);
       field(g,"Child's year",Y[r.year]);field(g,"Subjects",(r.subjects||[]).join(" and "));field(g,"Wants to improve",G[r.goal]||r.goal);
-      field(g,"Frequency asked for",F[r.freq]||r.freq);field(g,"Recommended plan",r.plan);
+      field(g,"Frequency asked for",F[r.freq]||r.freq);field(g,"Lesson format",M[r.mode]||"Not given");field(g,"Recommended plan",r.plan);
       field(g,"Schedule",r.weeks+" weeks, "+r.hpw+" hour(s) a week, "+r.hours+" hours");field(g,"Total estimate","£"+r.total);
       $("list").append(c)});
   }catch(e){$("s").className="err";$("s").textContent="Something went wrong. Check your connection and try again."}

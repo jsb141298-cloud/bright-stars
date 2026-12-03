@@ -18,7 +18,7 @@ async function admin(request, env) {
   await ensureTable(env);
   const { results } = await env.DB.prepare("SELECT id, created_at, name, phone, postcode, contact_method, answers, recommendation, total_price FROM enquiries ORDER BY id DESC LIMIT 200").all();
   const rows = (results || []).map(r => { let a = {}, p = {}; try { a = JSON.parse(r.answers); } catch {} try { p = JSON.parse(r.recommendation); } catch {}
-    return { id: r.id, created: r.created_at, name: r.name, phone: r.phone, postcode: r.postcode, contact: r.contact_method, year: a.year, subjects: a.subjects, goal: a.goal, freq: a.freq, plan: p.name, weeks: p.weeks, hpw: p.hpw, hours: p.hours, total: r.total_price }; });
+    return { id: r.id, created: r.created_at, name: r.name, phone: r.phone, postcode: r.postcode, contact: r.contact_method, year: a.year, subjects: a.subjects, goal: a.goal, freq: a.freq, mode: a.mode, plan: p.name, weeks: p.weeks, hpw: p.hpw, hours: p.hours, total: r.total_price }; });
   return json({ ok: true, config: { database: true, emailKeySet: !!env.RESEND_API_KEY }, rows });
 }
 
@@ -37,7 +37,7 @@ async function enquiry(request, env) {
   const postcode = String(b.postcode || "").replace(/[^\w\s]/g, "").trim().slice(0, 10);
   const method = b.method === "WhatsApp" ? "WhatsApp" : "Phone call";
   const a0 = b.answers || {};
-  const a = { year: a0.year, subjects: Array.isArray(a0.subjects) ? [...new Set(a0.subjects)] : [], goal: a0.goal, freq: a0.freq };
+  const a = { year: a0.year, subjects: Array.isArray(a0.subjects) ? [...new Set(a0.subjects)] : [], goal: a0.goal, freq: a0.freq, mode: ["online", "face", "either"].includes(a0.mode) ? a0.mode : "either" };
   const okAns = Number.isInteger(a.year) && a.year >= 0 && a.year <= 6 && a.subjects.length >= 1 && a.subjects.length <= 2 &&
     a.subjects.every(s => ["Maths", "English"].includes(s)) && ["confidence", "catchup", "ahead", "sats", "reading", "homework"].includes(a.goal) && ["once", "twice", "flexible"].includes(a.freq);
   if (name.length < 2 || !/^(\+44|0044|0)7\d{9}$/.test(phone) || !okAns || (a.goal === "sats" && a.year < 5)) return json({ ok: false, error: "invalid" }, 400);
@@ -59,7 +59,7 @@ async function enquiry(request, env) {
   try {
     if (env.RESEND_API_KEY && hourTotal < EMAILS_PER_HOUR) {
       const res = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
-        body: JSON.stringify({ from: "Bright Stars Learning <enquiries@brightstarslearning.co.uk>", to: [env.OWNER_EMAIL || "info@brightstarslearning.co.uk"], subject: `New enquiry: ${name}, ${a.year === 0 ? "Reception" : "Year " + a.year}, ${rec.name}, £${rec.price.total}`, text: summaryText(rec, c) }) });
+        body: JSON.stringify({ from: "Bright Stars Learning <enquiries@brightstarslearning.co.uk>", to: [env.OWNER_EMAIL || "info@brightstarslearning.co.uk"], subject: `New enquiry: ${name}, ${a.year === 0 ? "Reception" : "Year " + a.year}, ${{ online: "Online", face: "Face-to-face", either: "Format not decided" }[a.mode]}, ${rec.name}, £${rec.price.total}`, text: summaryText(rec, c) }) });
       emailed = res.ok;
     } else if (hourTotal >= EMAILS_PER_HOUR) { console.warn("email cap reached; enquiry saved only"); }
   } catch (e) { console.error("email", e); }
