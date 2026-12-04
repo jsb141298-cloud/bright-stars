@@ -79,7 +79,7 @@ export function recommend(a, today = new Date()) {
     answers: a, mode, type, name, subjects: subs, weeks, hpw, visits: hpw, visitLength: 1, hours, note,
     price: priceFor(hours, weeks, mode), otherPrice: priceFor(hours, weeks, other), priorities, phases: phases(type, weeks), why, alt,
     requested: `You asked for ${freqWords}.` + (alt && hpw === 2 ? ` We recommend ${hpw} hours a week (two one-hour lessons). If that does not suit you, the same hours can run once a week over ${alt.weeks} weeks.` : alt ? ` The same hours can be completed sooner with two lessons a week over ${alt.weeks} weeks.` : ""),
-    includes: [mode === "face" ? "Face-to-face one-to-one lessons at home" : "Live one-to-one lessons in our online classroom", "A planned programme matched to your child's year group", "Regular updates for parents", "Free 15-minute parent call before you commit"],
+    includes: [a.mode === "either" ? "One-to-one lessons, online or face-to-face at home" : mode === "face" ? "Face-to-face one-to-one lessons at home" : "Live one-to-one lessons in our online classroom", "A planned programme matched to your child's year group", "Regular updates for parents", "Free 15-minute parent call before you commit"],
     travel: mode === "face" ? CONFIG.travelCharge : null, disclaimer: "Your indicative tuition estimate: subject to confirmation of the final tuition arrangement and availability."
   };
   return rec;

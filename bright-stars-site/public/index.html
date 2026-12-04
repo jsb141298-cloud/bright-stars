@@ -51,7 +51,7 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 .float{position:fixed;right:1rem;bottom:1rem;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .ways .card h3{display:flex;align-items:center;gap:.5rem}.ways ul{margin:.6rem 0 0;padding-left:1.2rem}.ways li{margin-bottom:.25rem}
 .pt td small{display:block;color:var(--grey);font-size:.85rem}.pt th small{display:block;font-weight:400;font-size:.8rem;opacity:.85}
-.both{background:var(--pale);border-radius:14px;padding:.8rem 1rem;margin:0 0 1rem}
+.cmp{grid-template-columns:1fr 1fr}.cmp div{border-top:5px solid var(--teal)}.cmp div+div{border-top-color:var(--blue)}.cmp .k{margin-top:.1rem}
 .cc{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--navy);box-shadow:0 -4px 18px rgba(0,0,0,.25);padding:1rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap}.cc p{margin:0;max-width:60ch;font-size:.95rem}.ccb{display:flex;gap:.6rem}.cc[hidden]{display:none}body.ccOn .float{display:none}
 </style>
 </head>
@@ -68,7 +68,7 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
   <p class="muted" style="margin-top:.8rem">Online lessons anywhere in the UK, or face-to-face tuition in Hayes and across West London. SATs result refers to past Year 6 pupils and is not a guarantee of future results.</p>
 </div></div>
 
-<section id="finder"><div class="wrap"><h2>Find your child’s tuition plan</h2><p>Four quick questions, about a minute. Get a personalised plan, schedule and price straight away. No email needed.</p>
+<section id="finder"><div class="wrap"><h2>Find your child’s tuition plan</h2><p>Five quick questions, about a minute. Get a personalised plan, schedule and price straight away. No email needed.</p>
 <div class="box" id="box" aria-live="polite"></div></div></section>
 
 <section class="pale" id="about" hidden><div class="wrap"><h2 id="abt"></h2><p id="abp"></p><ul class="trust" id="abl"></ul></div></section>
@@ -90,7 +90,7 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 </div></div></section>
 
 <section><div class="wrap"><h2>How it works</h2><ol class="steps">
- <li><div><h3>Answer four quick questions</h3><p>It takes about a minute and gives you a personalised plan straight away.</p></div></li>
+ <li><div><h3>Answer five quick questions</h3><p>It takes about a minute and gives you a personalised plan straight away.</p></div></li>
  <li><div><h3>Get your tuition plan and estimate</h3><p>See the weekly schedule, learning priorities, timeline and price.</p></div></li>
  <li><div><h3>Have a free 15-minute call</h3><p>We talk it through and agree the right arrangement for your child.</p></div></li></ol></div></section>
 
@@ -147,7 +147,7 @@ function ccShow(on){$("#cc").hidden=!on;document.body.classList.toggle("ccOn",on
 loadTag();if(getP()==="yes")setConsent(true);else if(!getP())ccShow(true);
 $("#ccY").onclick=()=>{setP("yes");ccShow(false);setConsent(true)};$("#ccN").onclick=()=>{setP("no");ccShow(false);setConsent(false)};
 $("#ccOpen").onclick=e=>{e.preventDefault();ccShow(true)};
-const A={year:null,subjects:[],goal:null,freq:null,mode:"online"}, box=$("#box"); let step=0;
+const A={year:null,subjects:[],goal:null,freq:null,mode:null}, box=$("#box"); let step=0;
 const goalOpts=()=>{const y=A.year,o=[["confidence","Build confidence and strengthen foundations"],["catchup","Catch up with areas they are finding difficult"],["ahead","Improve understanding and get ahead"],["homework","Help with homework"]];
  if(y>=3)o.splice(3,0,["reading","Improve reading and writing"]);
  if(y===5)o.push(["sats","Prepare for future Year 6 SATs"]);if(y===6)o.push(["sats","Prepare for KS2 SATs"]);return o};
@@ -155,7 +155,8 @@ const Q=[
  {t:"What year is your child in?",k:"year",o:()=>["Reception","Year 1","Year 2","Year 3","Year 4","Year 5","Year 6"].map((l,i)=>[i,l])},
  {t:"Which subjects would you like support with?",k:"subjects",multi:1,o:()=>[["Maths","Maths"],["English","English"]],hint:"Choose one or both."},
  {t:"What would you most like your child to improve?",k:"goal",o:goalOpts,one:1},
- {t:"How often would you ideally like tuition?",k:"freq",o:()=>[["once","Once a week"],["twice","Twice a week"],["flexible","Flexible / not sure yet"]]}];
+ {t:"How often would you ideally like tuition?",k:"freq",o:()=>[["once","Once a week"],["twice","Twice a week"],["flexible","Flexible / not sure yet"]]},
+ {t:"How would you like lessons to take place?",k:"mode",o:()=>[["online","Online, in our live online classroom"],["face","In person, face-to-face at home"],["either","Not sure yet, show me both"]],one:1,hint:"Face-to-face lessons cover Hayes and nearby areas of West London. Online works anywhere in the UK."}];
 function draw(){
  const n=Q.length+1; box.innerHTML=`<div class="bar"><i style="width:${(step+1)/n*100}%"></i></div><p class="muted">Step ${step+1} of ${n}</p>`;
  if(step<Q.length){const q=Q[step];box.insertAdjacentHTML("beforeend",`<h3>${q.t}</h3>${q.hint?`<p class="muted">${q.hint}</p>`:""}<div class="opts ${q.one?"one":""}">${q.o().map(([v,l])=>{const on=q.multi?A[q.k].includes(v):A[q.k]===v;return `<button type="button" class="opt" data-v="${v}" aria-pressed="${on}">${l}</button>`}).join("")}</div><p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back" ${step?"":"disabled"}>Back</button><button class="btn dark" type="button" id="next">Continue</button></div>`);
@@ -168,14 +169,12 @@ function contact(){
  box.insertAdjacentHTML("beforeend",`<h3>Where should we send your plan?</h3><p class="muted">We’ll show your plan straight away. Your number is used only so we can reply to this enquiry.</p>
  <form id="cf" novalidate><label for="n">Parent’s name</label><input id="n" type="text" autocomplete="name" required>
  <label for="p">Mobile phone number</label><input id="p" type="tel" autocomplete="tel" inputmode="tel" required>
- <p style="font-weight:700;margin:0 0 .25rem">How would you like lessons?</p>
- <div class="radio" role="radiogroup" aria-label="Lesson format">${[["online","Online"],["face","Face-to-face"],["either","Not sure yet"]].map(([v,l])=>`<label><input type="radio" name="md" value="${v}" ${A.mode===v?"checked":""}> ${l}</label>`).join("")}</div>
  <label for="pc">Postcode or postcode area (optional)</label><input id="pc" type="text" autocomplete="postal-code">
  <div class="radio" role="radiogroup" aria-label="Preferred contact method"><label><input type="radio" name="m" value="Phone call" checked> Phone call</label><label><input type="radio" name="m" value="WhatsApp"> WhatsApp</label></div>
  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back">Back</button><button class="btn gold" type="submit">Show my tuition plan</button></div></form>`);
  $("#back").onclick=()=>{step--;draw()};
- $("#cf").onsubmit=async e=>{e.preventDefault();A.mode=document.querySelector('[name=md]:checked').value;const c={name:$("#n").value.trim(),phone:$("#p").value.replace(/[^\d+]/g,""),postcode:$("#pc").value.trim(),method:document.querySelector('[name=m]:checked').value,website:$("#hp").value};
+ $("#cf").onsubmit=async e=>{e.preventDefault();const c={name:$("#n").value.trim(),phone:$("#p").value.replace(/[^\d+]/g,""),postcode:$("#pc").value.trim(),method:document.querySelector('[name=m]:checked').value,website:$("#hp").value};
   const er=box.querySelector(".err");if(c.name.length<2){er.textContent="Please enter your name.";return}if(!/^(\+44|0044|0)7\d{9}$/.test(c.phone)){er.textContent="Please enter a UK mobile number, for example 07xxx xxxxxx.";return}
   const rec=recommend(A);show(rec,c);
   const bad="We couldn’t save your enquiry automatically. Please message us on WhatsApp and we’ll pick it up.";
@@ -184,20 +183,23 @@ function contact(){
    $("#sv").textContent=ok?"Thank you. Your enquiry has been sent to us and we will be in touch soon.":bad;
    if(ok&&!c.website)track()}catch(e){$("#sv").textContent=bad}};
 }
-function show(r,c){const p=r.price,o=r.otherPrice,yr=A.year===0?"Reception":"Year "+A.year,nm=c.name.replace(/[<>]/g,""),MN=CONFIG.modeNames;
- const fmt=A.mode==="either"?"Online or face-to-face":MN[r.mode];
- const cmp=A.mode==="either"?`<p class="both">Prices shown are for online lessons. Face-to-face, the same plan is <strong>${money(o.total)}</strong> (about ${money(o.rate)} per hour). We can help you decide on the call.</p>`
-  :`<p class="both">Prefer ${MN[o.mode].toLowerCase()} lessons? The same plan is <strong>${money(o.total)}</strong> (about ${money(o.rate)} per hour).</p>`;
+function show(r,c){const p=r.price,o=r.otherPrice,yr=A.year===0?"Reception":"Year "+A.year,nm=c.name.replace(/[<>]/g,""),MN=CONFIG.modeNames,both=A.mode==="either";
+ const fmt=both?"Online or face-to-face":MN[r.mode];
+ const fp=r.mode==="face"?p:o, op=r.mode==="face"?o:p;
+ const col=(l,x)=>`<div><span class="k">${l}</span><span class="price">${money(x.total)}</span><span class="k">about ${money(x.rate)} per hour, ${money(x.weekly)} a week</span></div>`;
+ const price=both?`<h3>Compare your options</h3><div class="key cmp">${col("Online",op)}${col("Face-to-face",fp)}</div>
+  <p>Both include the same personalised one-to-one teaching and planned programme. Online costs a little less because there is no travel. We can help you decide on the free call.</p>`
+  :`<p>About ${money(p.rate)} per hour on average, ${money(p.weekly)} a week, or about ${money(p.monthly)} a month (an estimated monthly equivalent, not an instalment).</p>`;
+ const altP=a=>both?`${money(priceFor(a.hours,a.weeks,"online").total)} online or ${money(priceFor(a.hours,a.weeks,"face").total)} face-to-face`:money(a.price.total);
  box.className="box res";box.innerHTML=`<p class="tag">${yr}</p><p class="tag">${r.subjects.join(" and ")}</p><p class="tag">${fmt}</p><h3 style="margin-top:0">${r.name}</h3>
- <div class="key"><div><span class="k">Programme</span>${r.weeks} weeks</div><div><span class="k">Lessons</span>${r.hpw} hour${r.hpw>1?"s":""} a week</div><div><span class="k">Total tuition</span>${r.hours} hours</div><div><span class="k">Your estimate</span><span class="price">${money(p.total)}</span></div></div>
- <p>About ${money(p.rate)} per hour on average, ${money(p.weekly)} a week, or about ${money(p.monthly)} a month (an estimated monthly equivalent, not an instalment).</p>
- ${cmp}
- ${r.travel?`<p>Travel charge: ${money(r.travel.amount)} ${r.travel.note}</p>`:""}
+ <div class="key"><div><span class="k">Programme</span>${r.weeks} weeks</div><div><span class="k">Lessons</span>${r.hpw} hour${r.hpw>1?"s":""} a week</div><div><span class="k">Total tuition</span>${r.hours} hours</div>${both?"":`<div><span class="k">Your ${MN[r.mode].toLowerCase()} estimate</span><span class="price">${money(p.total)}</span></div>`}</div>
+ ${price}
+ ${r.travel&&!both?`<p>Travel charge: ${money(r.travel.amount)} ${r.travel.note}</p>`:""}
  <p><strong>Next step:</strong> a free 15-minute call to talk it through.</p>
  <div class="acts"><a class="btn gold big" target="_blank" rel="noopener" href="${wa(`Hi, I’m ${nm}. I’ve just used the Tuition Finder and would like to book a free 15-minute call about the ${r.name} plan (${fmt.toLowerCase()}).`)}">Message us on WhatsApp</a><a class="btn line" href="tel:+${CONFIG.whatsapp}">Call 07810 814257</a></div>
  <p class="muted">${r.disclaimer}</p><p id="sv" class="muted" role="status">Sending your enquiry…</p>
  <p>${r.requested}</p><p>${r.why} ${r.note}</p>
- ${r.alt?`<div class="alt"><strong>Another way to do it:</strong> ${r.alt.hpw} hour${r.alt.hpw>1?"s":""} a week over ${r.alt.weeks} weeks, the same ${r.alt.hours} hours for ${money(r.alt.price.total)}.</div>`:""}
+ ${r.alt?`<div class="alt"><strong>Another way to do it:</strong> ${r.alt.hpw} hour${r.alt.hpw>1?"s":""} a week over ${r.alt.weeks} weeks, the same ${r.alt.hours} hours for ${altP(r.alt)}.</div>`:""}
  <details><summary>What we’ll focus on</summary>${Object.entries(r.priorities).map(([s,l])=>`<p><strong>${s}:</strong> ${l.join(", ")}</p>`).join("")}<p class="muted">Priorities are indicative and are confirmed after an initial assessment.</p></details>
  <details><summary>Your ${r.weeks}-week timeline</summary><ul>${r.phases.map(x=>`<li><strong>${x.weeks}:</strong> ${x.text}</li>`).join("")}</ul></details>
  <details><summary>What’s included</summary><ul>${r.includes.map(i=>`<li>${i}</li>`).join("")}</ul></details>`;
