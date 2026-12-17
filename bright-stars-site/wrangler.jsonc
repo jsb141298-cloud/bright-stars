@@ -6,5 +6,10 @@
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
     { "binding": "DB", "database_name": "brightstars", "database_id": "37acfb7c-dad4-498c-8ef4-cee927d74c28" }
-  ]
+  ],
+  "previews": {
+    "d1_databases": [
+      { "binding": "DB", "database_id": "37acfb7c-dad4-498c-8ef4-cee927d74c28" }
+    ]
+  }
 }
