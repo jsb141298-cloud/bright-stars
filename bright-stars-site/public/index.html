@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Bright Stars Learning","description":"Personalised one-to-one Maths and English tuition for Reception to Year 6, online or face-to-face.","telephone":"+447810814257","email":"info@brightstarslearning.co.uk","url":"https://www.brightstarslearning.co.uk","areaServed":["Hayes","Yeading","Southall","Hounslow","Uxbridge","West Drayton","Northolt","Greenford","West London","United Kingdom"]}</script>
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{--navy:#13334D;--gold:#FFBD45;--blue:#2C7FB2;--teal:#20A99A;--pale:#EEF7F6;--grey:#587186;--head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
@@ -33,7 +34,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;paddi
 .card{border-radius:20px;padding:1.3rem;background:#fff;box-shadow:inset 0 0 0 1px rgba(19,51,77,.15);border-top:7px solid var(--teal)}.card:nth-child(2){border-top-color:var(--blue)}.card:nth-child(3){border-top-color:var(--gold)}.card p{margin:0}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:1rem;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:2.8rem 1fr;gap:1rem}
 .steps li::before{content:counter(s);width:2.8rem;height:2.8rem;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:800 1.2rem var(--head)}.steps p{margin:0}
-.quote{margin:0;background:#fff;border-radius:20px 20px 20px 4px;padding:1.2rem;font:600 1.1rem var(--head)}.quote cite{display:block;margin-top:.5rem;font:700 .9rem var(--body);color:var(--grey)}
+.reviews{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1.1rem;grid-template-columns:1fr}@media (min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{position:relative;height:100%;margin:0;background:#fff;border:1px solid #cfdde6;border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;overflow-wrap:break-word}
+.review::after{content:"\201C";content:"\201C"/"";position:absolute;top:.4rem;right:1rem;font:800 4rem/1 var(--head);color:var(--teal);opacity:.3;pointer-events:none}
+.review blockquote{margin:0 0 1rem;flex:1}.review blockquote p{margin:0}.review figcaption{font-size:.95rem}.review figcaption span{display:block;color:var(--grey)}
+.stars{margin:0 0 .6rem;color:var(--gold);-webkit-text-stroke:.6px #9a6a10;font-size:1.2rem;letter-spacing:.12em;line-height:1}
+.more{display:none;margin-top:1.5rem}.js .more{display:inline-block}.more:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
+.js .reviews:not(.open)>li:nth-child(n+4){display:none}
+.reassure{margin:0 0 1.2rem;color:#fff;font-size:.95rem}.reassure .stars{display:inline-block;color:var(--gold);margin:0 .4rem 0 0;-webkit-text-stroke:0;font-size:1rem;vertical-align:-.05em}.reassure span{color:#d6e2ec}
 table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden}th,td{padding:.65rem .9rem;text-align:left;border-bottom:1px solid #d6e2ec}th{background:var(--navy);color:#fff}
 details{background:#fff;border-radius:14px;padding:.9rem 1.2rem;margin-bottom:.7rem;box-shadow:inset 0 0 0 1px rgba(19,51,77,.15)}summary{cursor:pointer;font-weight:700}details p{margin:.6rem 0 0}
 #finder{background:var(--navy);color:#fff}#finder h2{color:#fff}
@@ -68,7 +76,27 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
   <p class="muted" style="margin-top:.8rem">Online lessons anywhere in the UK, or face-to-face tuition in Hayes and across West London. SATs result refers to past Year 6 pupils and is not a guarantee of future results.</p>
 </div></div>
 
+<section class="pale" id="reviews"><div class="wrap"><h2>What parents say</h2>
+<p class="muted">Real feedback from Bright Stars families</p>
+<!-- All reviews live in this list. The first 3 are featured; the rest show after "See more reviews". To add one, copy an <li> block. -->
+<ul class="reviews" id="rvList">
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“The online lessons are well structured and interactive. It’s been a really convenient way for my child to receive extra support.”</p></blockquote><figcaption><strong>Zoe</strong><span>Parent of a Year 2 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“We’ve seen a noticeable improvement in both Maths and English. The personalised approach has made a real difference.”</p></blockquote><figcaption><strong>Christopher</strong><span>Parent of a Year 5 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“Professional, patient and encouraging. My child feels much more confident tackling challenging questions independently.”</p></blockquote><figcaption><strong>Susie</strong><span>Parent of a Year 6 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“My child has become so much more confident in Maths. Lessons are engaging, supportive and tailored to their individual needs.”</p></blockquote><figcaption><strong>Kira</strong><span>Parent of a Year 3 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“A fantastic tutoring experience. Everything is explained clearly, and my child genuinely looks forward to each lesson.”</p></blockquote><figcaption><strong>Alan</strong><span>Parent of a Year 4 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“Excellent support with reading, writing and spelling. My child’s confidence has grown enormously.”</p></blockquote><figcaption><strong>Annabelle</strong><span>Parent of a Year 1 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“A very positive experience from the start. The learning plan was tailored to my child’s strengths and areas for improvement.”</p></blockquote><figcaption><strong>Aaron</strong><span>Parent of a Year 5 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“Friendly, reliable and very organised. We appreciate the regular feedback and the progress our child is making.”</p></blockquote><figcaption><strong>Connor</strong><span>Parent of a Year 3 pupil</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“My child feels much more confident with maths now.”</p></blockquote><figcaption><strong>Judy</strong><span>Parent in Hayes</span></figcaption></figure></li>
+ <li><figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>“A lovely improvement in confidence and progress.”</p></blockquote><figcaption><strong>Kieran</strong><span>Parent in Hounslow</span></figcaption></figure></li>
+</ul>
+<button type="button" class="btn line more" id="rvMore" aria-expanded="false" aria-controls="rvList">See more reviews</button>
+<script>(function(){var b=document.getElementById("rvMore"),l=document.getElementById("rvList");if(l.children.length<4){b.remove();return}b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));l.classList.toggle("open",o);b.textContent=o?"Show fewer reviews":"See more reviews"})})();</script>
+</div></section>
+
 <section id="finder"><div class="wrap"><h2>Find your child’s tuition plan</h2><p>Five quick questions, about a minute. Get a personalised plan, schedule and price straight away. No email needed.</p>
+<p class="reassure"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“The online lessons are well structured and interactive. It’s been a really convenient way for my child to receive extra support.” <span><strong>Zoe</strong>, parent of a Year 2 pupil</span></p>
 <div class="box" id="box" aria-live="polite"></div></div></section>
 
 <section class="pale" id="about" hidden><div class="wrap"><h2 id="abt"></h2><p id="abp"></p><ul class="trust" id="abl"></ul></div></section>
@@ -93,10 +121,6 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
  <li><div><h3>Answer five quick questions</h3><p>It takes about a minute and gives you a personalised plan straight away.</p></div></li>
  <li><div><h3>Get your tuition plan and estimate</h3><p>See the weekly schedule, learning priorities, timeline and price.</p></div></li>
  <li><div><h3>Have a free 15-minute call</h3><p>We talk it through and agree the right arrangement for your child.</p></div></li></ol></div></section>
-
-<section class="pale"><div class="wrap"><h2>What parents say</h2><div class="cards">
- <blockquote class="quote">“My child feels much more confident with maths now.”<cite>Judy, Hayes (parent feedback)</cite></blockquote>
- <blockquote class="quote">“A lovely improvement in confidence and progress.”<cite>Kieran, Hounslow (parent feedback)</cite></blockquote></div></div></section>
 
 <section id="pricing"><div class="wrap"><h2>Simple, clear pricing</h2>
 <p>The more tuition you commit to, the lower the hourly rate. Online lessons cost a little less because there is no travel. Your Tuition Finder plan shows the exact total.</p>
