@@ -17,6 +17,8 @@ export default {
   trust: { tutorName: "", tutorBio: "", dbsChecked: false, insured: false },
   googleTagId: "AW-18565924609",   // Google Ads tag. Loads on every visit in consent mode (no cookies until a visitor clicks Accept on the cookie banner)
   adsConversion: "AW-18565924609/RPR5CIWWz8IdEIGO9pRF",             // paste the send_to value from Google Ads, format "AW-18565924609/<label>". Empty = no conversion is sent
+  whatsappConversion: "",   // optional secondary Google Ads conversion for WhatsApp clicks, format "AW-18565924609/<label>". Empty = click is still logged as a "whatsapp_click" event only
+  phoneConversion: "",      // optional secondary Google Ads conversion for phone clicks, same format. Empty = logged as a "phone_click" event only
   whatsapp: "447810814257",
   email: "info@brightstarslearning.co.uk"
 };

@@ -60,6 +60,10 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 .ways .card h3{display:flex;align-items:center;gap:.5rem}.ways ul{margin:.6rem 0 0;padding-left:1.2rem}.ways li{margin-bottom:.25rem}
 .pt td small{display:block;color:var(--grey);font-size:.85rem}.pt th small{display:block;font-weight:400;font-size:.8rem;opacity:.85}
 .cmp{grid-template-columns:1fr 1fr}.cmp div{border-top:5px solid var(--teal)}.cmp div+div{border-top-color:var(--blue)}.cmp .k{margin-top:.1rem}
+.online{padding:2rem 0}.online .box{border-top:7px solid var(--teal)}.online ul{margin:.4rem 0 1rem;padding-left:1.2rem}.online li{margin-bottom:.3rem}.online.hi{background:var(--pale)}
+.safe{font-size:.9rem;color:var(--grey);margin:.6rem 0 0}
+.btn[disabled]{opacity:.45;cursor:default}.float{transition:opacity .2s,transform .2s}.float.away{opacity:0;pointer-events:none;transform:translateY(1rem)}
+@media (max-width:480px){.nav .btn{padding:.9rem 1.2rem}.float{right:.75rem;bottom:.75rem;padding:.75rem 1.1rem;font-size:.95rem}}
 .cc{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--navy);box-shadow:0 -4px 18px rgba(0,0,0,.25);padding:1rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap}.cc p{margin:0;max-width:60ch;font-size:.95rem}.ccb{display:flex;gap:.6rem}.cc[hidden]{display:none}body.ccOn .float{display:none}
 </style>
 </head>
@@ -75,6 +79,21 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
   <ul class="trust"><li>100+ pupils supported</li><li>5+ years’ experience</li><li>98% achieved or exceeded the expected KS2 SATs standard</li></ul>
   <p class="muted" style="margin-top:.8rem">Online lessons anywhere in the UK, or face-to-face tuition in Hayes and across West London. SATs result refers to past Year 6 pupils and is not a guarantee of future results.</p>
 </div></div>
+
+<section class="online" id="online"><div class="wrap"><div class="box">
+  <h2>Live one-to-one lessons online</h2>
+  <ul>
+    <li>Live lessons with a real tutor, joining on Google Meet</li>
+    <li>Works on a laptop, tablet or desktop at home, anywhere in the UK</li>
+    <li>Maths and English for Reception to Year 6</li>
+    <li>The same personalised plan as face-to-face, at a lower price</li>
+  </ul>
+  <a class="btn gold" id="goOnline" href="?mode=online#finder">Find your child’s online plan</a>
+</div></div></section>
+
+<section id="finder"><div class="wrap"><h2 id="fTitle">Find your child’s tuition plan</h2><p><span id="fCount">Five quick questions</span>, about a minute. Get a personalised plan, schedule and price straight away. No email needed.</p>
+<p class="reassure"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“The online lessons are well structured and interactive. It’s been a really convenient way for my child to receive extra support.” <span><strong>Zoe</strong>, parent of a Year 2 pupil</span></p>
+<div class="box" id="box" aria-live="polite"></div></div></section>
 
 <section class="pale" id="reviews"><div class="wrap"><h2>What parents say</h2>
 <p class="muted">Real feedback from Bright Stars families</p>
@@ -94,10 +113,6 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 <button type="button" class="btn line more" id="rvMore" aria-expanded="false" aria-controls="rvList">See more reviews</button>
 <script>(function(){var b=document.getElementById("rvMore"),l=document.getElementById("rvList");if(l.children.length<4){b.remove();return}b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));l.classList.toggle("open",o);b.textContent=o?"Show fewer reviews":"See more reviews"})})();</script>
 </div></section>
-
-<section id="finder"><div class="wrap"><h2>Find your child’s tuition plan</h2><p>Five quick questions, about a minute. Get a personalised plan, schedule and price straight away. No email needed.</p>
-<p class="reassure"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“The online lessons are well structured and interactive. It’s been a really convenient way for my child to receive extra support.” <span><strong>Zoe</strong>, parent of a Year 2 pupil</span></p>
-<div class="box" id="box" aria-live="polite"></div></div></section>
 
 <section class="pale" id="about" hidden><div class="wrap"><h2 id="abt"></h2><p id="abp"></p><ul class="trust" id="abl"></ul></div></section>
 
@@ -181,9 +196,17 @@ const Q=[
  {t:"What would you most like your child to improve?",k:"goal",o:goalOpts,one:1},
  {t:"How often would you ideally like tuition?",k:"freq",o:()=>[["once","Once a week"],["twice","Twice a week"],["flexible","Flexible / not sure yet"]]},
  {t:"How would you like lessons to take place?",k:"mode",o:()=>[["online","Online, in our live online classroom"],["face","In person, face-to-face at home"],["either","Not sure yet, show me both"]],one:1,hint:"Face-to-face lessons cover Hayes and nearby areas of West London. Online works anywhere in the UK."}];
+const MODES=["online","face","either"];let preMode=false;
+const QS=()=>preMode?Q.filter(q=>q.k!=="mode"):Q;
+const words=["","One","Two","Three","Four","Five","Six"];
+function setMode(m){if(!MODES.includes(m))return false;A.mode=m;preMode=true;
+ $("#fCount").textContent=words[QS().length]+" quick questions";
+ if(m==="online")$("#fTitle").textContent="Find your child’s online tuition plan";
+ else if(m==="face")$("#fTitle").textContent="Find your child’s face-to-face tuition plan";
+ const on=$("#online");on.hidden=m==="face";on.classList.toggle("hi",m==="online");return true}
 function draw(){
- const n=Q.length+1; box.innerHTML=`<div class="bar"><i style="width:${(step+1)/n*100}%"></i></div><p class="muted">Step ${step+1} of ${n}</p>`;
- if(step<Q.length){const q=Q[step];box.insertAdjacentHTML("beforeend",`<h3>${q.t}</h3>${q.hint?`<p class="muted">${q.hint}</p>`:""}<div class="opts ${q.one?"one":""}">${q.o().map(([v,l])=>{const on=q.multi?A[q.k].includes(v):A[q.k]===v;return `<button type="button" class="opt" data-v="${v}" aria-pressed="${on}">${l}</button>`}).join("")}</div><p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back" ${step?"":"disabled"}>Back</button><button class="btn dark" type="button" id="next">Continue</button></div>`);
+ const L=QS(),n=L.length+1; box.innerHTML=`<div class="bar" role="progressbar" aria-label="Tuition Finder progress" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${step+1}"><i style="width:${(step+1)/n*100}%"></i></div><p class="muted">${step<L.length?`Step ${step+1} of ${n}`:"Last step"}</p>`;
+ if(step<L.length){const q=L[step];box.insertAdjacentHTML("beforeend",`<h3>${q.t}</h3>${q.hint?`<p class="muted">${q.hint}</p>`:""}<div class="opts ${q.one?"one":""}">${q.o().map(([v,l])=>{const on=q.multi?A[q.k].includes(v):A[q.k]===v;return `<button type="button" class="opt" data-v="${v}" aria-pressed="${on}">${l}</button>`}).join("")}</div><p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back" ${step?"":"disabled"}>Back</button><button class="btn dark" type="button" id="next">Continue</button></div>`);
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{let v=b.dataset.v;if(q.k==="year")v=+v;if(q.multi){const i=A[q.k].indexOf(v);i<0?A[q.k].push(v):A[q.k].splice(i,1)}else{A[q.k]=v;if(q.k==="year")A.goal=null}draw();if(!q.multi){const s=step;setTimeout(()=>{if(step===s){step++;draw()}},250)}});
   $("#next").onclick=()=>{const v=A[q.k];if(v===null||(q.multi&&!v.length)){box.querySelector(".err").textContent="Please choose an option to continue.";return}step++;draw()};
   $("#back").onclick=()=>{step--;draw()};
@@ -196,7 +219,7 @@ function contact(){
  <label for="pc">Postcode or postcode area (optional)</label><input id="pc" type="text" autocomplete="postal-code">
  <div class="radio" role="radiogroup" aria-label="Preferred contact method"><label><input type="radio" name="m" value="Phone call" checked> Phone call</label><label><input type="radio" name="m" value="WhatsApp"> WhatsApp</label></div>
  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
- <p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back">Back</button><button class="btn gold" type="submit">Show my tuition plan</button></div></form>`);
+ <p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back">Back</button><button class="btn gold" type="submit">Show my tuition plan</button></div><p class="safe">We’ll only use your details to send your plan and arrange your free call. No spam, ever.</p></form>`);
  $("#back").onclick=()=>{step--;draw()};
  $("#cf").onsubmit=async e=>{e.preventDefault();const c={name:$("#n").value.trim(),phone:$("#p").value.replace(/[^\d+]/g,""),postcode:$("#pc").value.trim(),method:document.querySelector('[name=m]:checked').value,website:$("#hp").value};
   const er=box.querySelector(".err");if(c.name.length<2){er.textContent="Please enter your name.";return}if(!/^(\+44|0044|0)7\d{9}$/.test(c.phone)){er.textContent="Please enter a UK mobile number, for example 07xxx xxxxxx.";return}
@@ -228,7 +251,24 @@ function show(r,c){const p=r.price,o=r.otherPrice,yr=A.year===0?"Reception":"Yea
  <details><summary>Your ${r.weeks}-week timeline</summary><ul>${r.phases.map(x=>`<li><strong>${x.weeks}:</strong> ${x.text}</li>`).join("")}</ul></details>
  <details><summary>What’s included</summary><ul>${r.includes.map(i=>`<li>${i}</li>`).join("")}</ul></details>`;
  box.scrollIntoView({behavior:"smooth",block:"start"});}
+const qm=new URLSearchParams(location.search).get("mode");
+if(qm&&setMode(qm)&&!location.hash)requestAnimationFrame(()=>$("#finder").scrollIntoView({behavior:"smooth",block:"start"}));
+$("#goOnline").onclick=e=>{e.preventDefault();const L0=QS(),cur=step<L0.length?L0[step]:null;setMode("online");
+ if(box.classList.contains("res")){box.className="box";step=0}else{const L1=QS();step=cur?Math.max(0,L1.indexOf(cur)):L1.length}
+ draw();$("#finder").scrollIntoView({behavior:"smooth",block:"start"});
+ try{history.replaceState(null,"","?mode=online#finder")}catch(_){}};
 draw();
+if(location.hash==="#finder")requestAnimationFrame(()=>$("#finder").scrollIntoView({block:"start"}));
+
+// WhatsApp and phone click tracking (secondary events; never fires the lead conversion)
+function whereIs(a){if(a.id==="wa1")return "header";if(a.id==="wa2")return "hero";if(a.id==="wa3")return "floating";if(a.closest("#box"))return "results";if(a.closest("footer"))return "footer";return "page"}
+function trackContact(type,loc){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:type+"_click",location:loc});
+ if(tagOn){gtag("event",type+"_click",{location:loc});const cv=type==="whatsapp"?CONFIG.whatsappConversion:CONFIG.phoneConversion;if(cv)gtag("event","conversion",{send_to:cv})}}catch(_){}}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href")||"";
+ if(h.startsWith("https://wa.me/"))trackContact("whatsapp",whereIs(a));else if(h.startsWith("tel:"))trackContact("phone",whereIs(a))},true);
+
+// Hide the floating WhatsApp button while the Tuition Finder is on screen, so it never covers its buttons
+if("IntersectionObserver" in window){const fl=$("#wa3");new IntersectionObserver(es=>es.forEach(x=>fl.classList.toggle("away",x.isIntersecting))).observe($("#finder"))}
 </script>
 </body>
 </html>
