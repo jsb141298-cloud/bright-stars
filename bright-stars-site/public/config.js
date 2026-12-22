@@ -3,7 +3,7 @@ export default {
   // Prices in pounds. "standalone" = single bookings, "packages" = fixed package prices.
   prices: {
     online: { standalone: { 1: 25, 2: 45 }, packages: { 6: 120, 12: 230, 24: 450, 36: 650 } },
-    face:   { standalone: { 1: 30, 2: 50 }, packages: { 6: 130, 12: 250, 24: 485, 36: 700 } }
+    face:   { standalone: { 1: 32, 2: 55 }, packages: { 6: 140, 12: 270, 24: 520, 36: 750 } }
   },
   modeNames: { online: "Online", face: "Face-to-face" },
   minRate: 18,                                   // no hour may cost less than this
