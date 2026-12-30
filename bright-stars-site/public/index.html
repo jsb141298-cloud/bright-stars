@@ -65,6 +65,16 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 .hub-text p{margin:0}.hub-text h3{font-size:1.25rem}
 .hub-shot{margin:0}.hub-shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #cfdde6;box-shadow:0 6px 18px rgba(19,51,77,.1);background:#fff}.hub-shot figcaption{margin-top:.5rem;font-size:.9rem;color:var(--grey)}
 .hub-note{margin:1rem 0 0;font-size:.9rem;color:var(--grey)}
+main a:not(.btn){color:#1f6896}
+.principle{font:700 1.2rem/1.45 var(--head);border-left:6px solid var(--gold);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0 1.8rem;max-width:60ch}
+.pillars .card h3{font-size:1.2rem}.pillars .card p+p{margin-top:.6rem}
+.cycle{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem;counter-reset:cy}@media (min-width:760px){.cycle{grid-template-columns:repeat(5,1fr)}}
+.cycle li{counter-increment:cy;background:#fff;border-radius:16px;padding:1rem;box-shadow:inset 0 0 0 1px rgba(19,51,77,.15);position:relative}
+.cycle li::before{content:counter(cy);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy);color:var(--gold);font:800 1rem var(--head);margin-bottom:.5rem}
+.cycle h3{font-size:1.02rem}.cycle p{margin:0;font-size:.95rem}.loop{margin:.9rem 0 0;font-weight:700;color:var(--navy)}
+.eg{margin:1.8rem 0 0;background:#fff;border-radius:20px;padding:1.3rem 1.5rem;border-top:7px solid var(--gold);box-shadow:inset 0 0 0 1px rgba(19,51,77,.15)}.eg ul{margin:.4rem 0 0;padding-left:1.2rem}.eg li{margin-bottom:.4rem}
+.askband{background:var(--navy);color:#fff}.askband h2{color:#fff}.askband p{color:#e3ecf3}
+.bubbles{list-style:none;margin:1.2rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.7rem}.bubbles li{background:#fff;color:var(--navy);font:700 1.05rem var(--head);padding:.7rem 1.1rem;border-radius:18px 18px 18px 4px}
 .safe{font-size:.9rem;color:var(--grey);margin:.6rem 0 0}
 .btn[disabled]{opacity:.45;cursor:default}.float{transition:opacity .2s,transform .2s}.float.away{opacity:0;pointer-events:none;transform:translateY(1rem)}
 @media (max-width:480px){.nav .btn{padding:.9rem 1.2rem}.float{right:.75rem;bottom:.75rem;padding:.75rem 1.1rem;font-size:.95rem}}
@@ -78,7 +88,7 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 <main id="top">
 <div class="hero"><div class="wrap">
   <h1>More confidence. Fewer ‘I can’t do it’ moments.</h1>
-  <p>Personalised Maths and English tuition for children from Reception to Year 6. Helping children build confidence, strengthen their understanding and make meaningful progress.</p>
+  <p>Personalised Maths and English tuition for children from Reception to Year 6. We get to know your child first, then shape every lesson around what they need, in a space where no question is a silly question.</p>
   <div class="acts"><a class="btn gold big" href="#finder">Find your child’s tuition plan</a><a class="btn line" id="wa2" target="_blank" rel="noopener">Book a free 15-minute call</a></div>
   <ul class="trust"><li>100+ pupils supported</li><li>5+ years’ experience</li><li>98% achieved or exceeded the expected KS2 SATs standard</li></ul>
   <p class="muted" style="margin-top:.8rem">Online lessons anywhere in the UK, or face-to-face tuition in Hayes and across West London. SATs result refers to past Year 6 pupils and is not a guarantee of future results.</p>
@@ -120,6 +130,38 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 
 <section class="pale" id="about" hidden><div class="wrap"><h2 id="abt"></h2><p id="abp"></p><ul class="trust" id="abl"></ul></div></section>
 
+<section id="approach"><div class="wrap"><h2>Built around your child, not a one-size-fits-all programme</h2>
+<p>Every child learns differently. We take the time to understand yours properly before we start teaching, so they get more than another set of Maths and English lessons.</p>
+<p class="principle">We don’t teach a curriculum and expect children to fit around it. We use the National Curriculum as a framework and adapt the learning around your child.</p>
+<div class="cards pillars">
+ <div class="card"><h3>Personalised learning</h3><p>Lessons are planned around your child’s strengths, gaps, goals and interests, not a fixed sequence that every child follows.</p></div>
+ <div class="card"><h3>Confidence without judgement</h3><p>Every question is welcome and mistakes are part of learning. Children are encouraged by what they are learning, not judged on what they don’t know yet.</p></div>
+ <div class="card"><h3>Meaningful progress</h3><p>We track how your child is getting on and keep adjusting their plan, so they are always working on their right next step.</p></div>
+</div>
+<h3 style="margin-top:2.2rem;font-size:1.3rem">The Bright Stars personalisation cycle</h3>
+<p>Personalisation doesn’t stop after the first lesson. It is a cycle we repeat as your child grows.</p>
+<ol class="cycle">
+ <li><h3>Understand your child</h3><p>Their strengths, gaps, confidence and interests.</p></li>
+ <li><h3>Build their learning plan</h3><p>Based on what they actually need, not a generic sequence.</p></li>
+ <li><h3>Personalise every lesson</h3><p>Examples, questions and explanations that fit how they learn.</p></li>
+ <li><h3>Keep it safe to ask</h3><p>Questions, curiosity and mistakes are always welcome.</p></li>
+ <li><h3>Monitor and adapt</h3><p>Track progress, spot new gaps and update the plan.</p></li>
+</ol>
+<p class="loop">Then we start again, so the plan keeps up with your child.</p>
+<div class="eg"><h3>What that looks like in a lesson</h3><ul>
+ <li><strong>Loves football?</strong> Their Maths questions might be about goals, scores and league tables.</li>
+ <li><strong>Finding fractions tricky?</strong> We explain them with pictures and everyday things they know, until it clicks.</li>
+ <li><strong>Reluctant to ask questions?</strong> We build their confidence with encouragement and lots of praise for having a go.</li>
+ <li><strong>Picks something up quickly?</strong> We move them on, rather than making them repeat work they have already mastered.</li>
+</ul></div>
+</div></section>
+
+<section class="askband"><div class="wrap"><h2>No question is a silly question</h2>
+<p>We want every child to feel completely comfortable saying:</p>
+<ul class="bubbles"><li>“I don’t understand.”</li><li>“Can you explain that again?”</li><li>“Why does that work?”</li><li>“Can I try a different way?”</li></ul>
+<p>Our tutors welcome every one of these. Children who feel safe to ask questions and make mistakes learn more, and enjoy it too.</p>
+</div></section>
+
 <section><div class="wrap"><h2>Tuition for every stage</h2>
 <div class="cards">
  <div class="card"><h3>Early Learning</h3><p>Reception to Year 2: phonics, early reading, number bonds, addition and subtraction.</p></div>
@@ -142,7 +184,7 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 <figure class="hub-shot"><img src="/img/lesson-worked.webp" width="1100" height="1004" loading="lazy" alt="A Year 4 Maths worked example in the Hub: a hundred square with some squares shaded, and the question What fraction of the hundred square is shaded?"><figcaption>Year 4 Maths: equivalent fractions and hundredths</figcaption></figure></div>
 <div class="hub-row"><div class="hub-text"><h3>Hands-on questions, every answer counted</h3><p>Your child shades shapes, builds sentences and answers questions, with a hint when they need one. Every answer is recorded, so we know exactly what to practise next.</p></div>
 <figure class="hub-shot"><img src="/img/lesson-y6-sentence.webp" width="1100" height="789" loading="lazy" alt="A Year 6 English activity in the Hub: word cards put in order to make the sentence The cat was chased by the dog, with the message Well done, that's right!"><figcaption>Year 6 English: the passive voice</figcaption></figure></div>
-<div class="hub-row"><div class="hub-text"><h3>Progress reports for parents</h3><p>You get clear reports on what your child has learned and what comes next. Topics not taught yet are never counted as weaknesses.</p></div>
+<div class="hub-row"><div class="hub-text"><h3>Progress reports for parents</h3><p>You get clear reports on what your child has learned and what comes next, and we use them to keep adapting their plan. Topics not taught yet are never counted as weaknesses.</p></div>
 <figure class="hub-shot"><img src="/img/hub-report.webp" width="1000" height="665" loading="lazy" alt="The first page of an example termly progress report for a Year 4 pupil, showing lessons, assessments, homework and targets, and an overall progress summary."><figcaption>From an example report. Maya is a made-up pupil.</figcaption></figure></div>
 <div class="acts" style="margin-top:2rem"><a class="btn line" href="/online-classroom">See a full lesson, step by step</a></div>
 <p class="hub-note">Screens show made-up pupils.</p>
@@ -151,7 +193,8 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 <section><div class="wrap"><h2>How it works</h2><ol class="steps">
  <li><div><h3>Answer <span class="qCount">five</span> quick questions</h3><p>It takes about a minute and gives you a personalised plan straight away.</p></div></li>
  <li><div><h3>Get your tuition plan and estimate</h3><p>See the weekly schedule, learning priorities, timeline and price.</p></div></li>
- <li><div><h3>Have a free 15-minute call</h3><p>We talk it through and agree the right arrangement for your child.</p></div></li></ol></div></section>
+ <li><div><h3>Have a free 15-minute call</h3><p>We talk it through and agree the right arrangement for your child.</p></div></li>
+ <li><div><h3>We get to know your child</h3><p>Before we start teaching, we find out what your child is good at, where they need support and what they enjoy. That shapes their personalised learning plan from the very first lesson.</p></div></li></ol></div></section>
 
 <section id="pricing"><div class="wrap"><h2>Simple, clear pricing</h2>
 <p>The more tuition you commit to, the lower the hourly rate. Online lessons cost less because there is no travel. Your Tuition Finder plan shows the exact total.</p>
@@ -164,6 +207,9 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 <details><summary>What do we need for online lessons?</summary><p>A laptop or tablet with a camera and microphone, a reliable internet connection and a quiet spot to work. For younger children, especially in Reception and Year 1, it helps to have a parent nearby at the start of each lesson.</p></details>
 <details><summary>Why are online lessons cheaper?</summary><p>There is no travel time, so we pass that saving on. The teaching, planning and parent updates are the same either way.</p></details>
 <details><summary>Do I have to commit before speaking to you?</summary><p>No. Your plan is an indicative estimate and we always start with a free 15-minute call.</p></details>
+<details><summary>What happens in the first lesson?</summary><p>We want to understand your child properly before we start teaching them. We look at what they are confident with, where the gaps are, how they feel about learning and what they enjoy. That shapes a learning plan built around their needs, interests and goals, and we share what we find with you.</p></details>
+<details><summary>How do you personalise lessons?</summary><p>Your child’s learning plan decides what we teach, and we adapt how we teach it: the examples, questions and explanations we use, and the pace. If your child loves football, animals or gaming, we bring that into their lessons. We keep checking their progress and update the plan as they move on.</p></details>
+<details><summary>My child is shy or worried about getting things wrong. Will that be a problem?</summary><p>Not at all. There is no such thing as a silly question at Bright Stars. We create a calm, encouraging space where children feel comfortable saying when they don’t understand, trying again and learning from mistakes. Confidence often grows as quickly as their skills.</p></details>
 <details><summary>How long is each lesson?</summary><p>Lessons are one hour. Where a plan has two hours a week, it is two separate one-hour lessons, so younger children are not asked to concentrate for one long session.</p></details>
 <details><summary>Is the price in my plan final?</summary><p>It is an indicative estimate based on your answers. We confirm the final arrangement and availability on the free call.</p></details>
 <details><summary>Do you offer group tuition?</summary><p>Our main offer is one-to-one. Group tuition is currently fully booked, but you can ask to join the waiting list.</p></details>
