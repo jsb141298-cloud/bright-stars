@@ -79,7 +79,7 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 <div class="hero"><div class="wrap">
   <h1>More confidence. Fewer ‘I can’t do it’ moments.</h1>
   <p>Personalised Maths and English tuition for children from Reception to Year 6. Helping children build confidence, strengthen their understanding and make meaningful progress.</p>
-  <div class="acts"><a class="btn gold big" href="#finder">Find Your Child’s Tuition Plan</a><a class="btn line" id="wa2" target="_blank" rel="noopener">Book a Free 15-Minute Chat</a></div>
+  <div class="acts"><a class="btn gold big" href="#finder">Find your child’s tuition plan</a><a class="btn line" id="wa2" target="_blank" rel="noopener">Book a free 15-minute call</a></div>
   <ul class="trust"><li>100+ pupils supported</li><li>5+ years’ experience</li><li>98% achieved or exceeded the expected KS2 SATs standard</li></ul>
   <p class="muted" style="margin-top:.8rem">Online lessons anywhere in the UK, or face-to-face tuition in Hayes and across West London. SATs result refers to past Year 6 pupils and is not a guarantee of future results.</p>
 </div></div>
@@ -88,7 +88,7 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
   <h2>Live one-to-one lessons online</h2>
   <ul>
     <li>Live lessons with a real tutor, joining on Google Meet</li>
-    <li>Works on a laptop, tablet or desktop at home, anywhere in the UK</li>
+    <li>Works on a laptop, tablet or computer with a camera and microphone, anywhere in the UK</li>
     <li>Maths and English for Reception to Year 6</li>
     <li>The same personalised plan as face-to-face, at a lower price</li>
   </ul>
@@ -149,12 +149,12 @@ footer{background:#0c2234;color:#d6e2ec;padding:2rem 0;font-size:.95rem}footer a
 </div></section>
 
 <section><div class="wrap"><h2>How it works</h2><ol class="steps">
- <li><div><h3>Answer five quick questions</h3><p>It takes about a minute and gives you a personalised plan straight away.</p></div></li>
+ <li><div><h3>Answer <span class="qCount">five</span> quick questions</h3><p>It takes about a minute and gives you a personalised plan straight away.</p></div></li>
  <li><div><h3>Get your tuition plan and estimate</h3><p>See the weekly schedule, learning priorities, timeline and price.</p></div></li>
  <li><div><h3>Have a free 15-minute call</h3><p>We talk it through and agree the right arrangement for your child.</p></div></li></ol></div></section>
 
 <section id="pricing"><div class="wrap"><h2>Simple, clear pricing</h2>
-<p>The more tuition you commit to, the lower the hourly rate. Online lessons cost a little less because there is no travel. Your Tuition Finder plan shows the exact total.</p>
+<p>The more tuition you commit to, the lower the hourly rate. Online lessons cost less because there is no travel. Your Tuition Finder plan shows the exact total.</p>
 <table class="pt"><thead><tr><th>Booking</th><th>Online<small>price and per hour</small></th><th>Face-to-face<small>price and per hour</small></th></tr></thead><tbody id="ptable"></tbody></table>
 <p class="muted" style="margin-top:.8rem" id="avail"></p></div></section>
 
@@ -216,12 +216,12 @@ const MODES=["online","face","either"];let preMode=false;
 const QS=()=>preMode?Q.filter(q=>q.k!=="mode"):Q;
 const words=["","One","Two","Three","Four","Five","Six"];
 function setMode(m){if(!MODES.includes(m))return false;A.mode=m;preMode=true;
- $("#fCount").textContent=words[QS().length]+" quick questions";
+ $("#fCount").textContent=words[QS().length]+" quick questions";document.querySelectorAll(".qCount").forEach(e=>e.textContent=words[QS().length].toLowerCase());
  if(m==="online")$("#fTitle").textContent="Find your child’s online tuition plan";
  else if(m==="face")$("#fTitle").textContent="Find your child’s face-to-face tuition plan";
  const on=$("#online");on.hidden=m==="face";on.classList.toggle("hi",m==="online");return true}
 function draw(){
- const L=QS(),n=L.length+1; box.innerHTML=`<div class="bar" role="progressbar" aria-label="Tuition Finder progress" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${step+1}"><i style="width:${(step+1)/n*100}%"></i></div><p class="muted">${step<L.length?`Step ${step+1} of ${n}`:"Last step"}</p>`;
+ const L=QS(),n=L.length+1; box.innerHTML=`<div class="bar" role="progressbar" aria-label="Tuition Finder progress" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${step+1}"><i style="width:${(step+1)/n*100}%"></i></div><p class="muted">${step<L.length?`Question ${step+1} of ${L.length}`:"Last step: your details"}</p>`;
  if(step<L.length){const q=L[step];box.insertAdjacentHTML("beforeend",`<h3>${q.t}</h3>${q.hint?`<p class="muted">${q.hint}</p>`:""}<div class="opts ${q.one?"one":""}">${q.o().map(([v,l])=>{const on=q.multi?A[q.k].includes(v):A[q.k]===v;return `<button type="button" class="opt" data-v="${v}" aria-pressed="${on}">${l}</button>`}).join("")}</div><p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back" ${step?"":"disabled"}>Back</button><button class="btn dark" type="button" id="next">Continue</button></div>`);
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{let v=b.dataset.v;if(q.k==="year")v=+v;if(q.multi){const i=A[q.k].indexOf(v);i<0?A[q.k].push(v):A[q.k].splice(i,1)}else{A[q.k]=v;if(q.k==="year")A.goal=null}draw();if(!q.multi){const s=step;setTimeout(()=>{if(step===s){step++;draw()}},250)}});
   $("#next").onclick=()=>{const v=A[q.k];if(v===null||(q.multi&&!v.length)){box.querySelector(".err").textContent="Please choose an option to continue.";return}step++;draw()};
@@ -229,13 +229,13 @@ function draw(){
  } else contact();
 }
 function contact(){
- box.insertAdjacentHTML("beforeend",`<h3>Where should we send your plan?</h3><p class="muted">We’ll show your plan straight away. Your number is used only so we can reply to this enquiry.</p>
+ box.insertAdjacentHTML("beforeend",`<h3>Almost done: your details</h3><p class="muted">Your plan appears on screen straight away. We use your number only to reply to this enquiry.</p>
  <form id="cf" novalidate><label for="n">Parent’s name</label><input id="n" type="text" autocomplete="name" required>
  <label for="p">Mobile phone number</label><input id="p" type="tel" autocomplete="tel" inputmode="tel" required>
  <label for="pc">Postcode or postcode area (optional)</label><input id="pc" type="text" autocomplete="postal-code">
  <div class="radio" role="radiogroup" aria-label="Preferred contact method"><label><input type="radio" name="m" value="Phone call" checked> Phone call</label><label><input type="radio" name="m" value="WhatsApp"> WhatsApp</label></div>
  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
- <p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back">Back</button><button class="btn gold" type="submit">Show my tuition plan</button></div><p class="safe">We’ll only use your details to send your plan and arrange your free call. No spam, ever.</p></form>`);
+ <p class="err" role="alert"></p><div class="nav"><button class="btn line" type="button" id="back">Back</button><button class="btn gold" type="submit">Show my tuition plan</button></div><p class="safe">We’ll only use your details to talk to you about your plan and arrange your free call. No spam, ever.</p></form>`);
  $("#back").onclick=()=>{step--;draw()};
  $("#cf").onsubmit=async e=>{e.preventDefault();const c={name:$("#n").value.trim(),phone:$("#p").value.replace(/[^\d+]/g,""),postcode:$("#pc").value.trim(),method:document.querySelector('[name=m]:checked').value,website:$("#hp").value};
   const er=box.querySelector(".err");if(c.name.length<2){er.textContent="Please enter your name.";return}if(!/^(\+44|0044|0)7\d{9}$/.test(c.phone)){er.textContent="Please enter a UK mobile number, for example 07xxx xxxxxx.";return}
@@ -251,7 +251,7 @@ function show(r,c){const p=r.price,o=r.otherPrice,yr=A.year===0?"Reception":"Yea
  const fp=r.mode==="face"?p:o, op=r.mode==="face"?o:p;
  const col=(l,x)=>`<div><span class="k">${l}</span><span class="price">${money(x.total)}</span><span class="k">about ${money(x.rate)} per hour, ${money(x.weekly)} a week</span></div>`;
  const price=both?`<h3>Compare your options</h3><div class="key cmp">${col("Online",op)}${col("Face-to-face",fp)}</div>
-  <p>Both include the same personalised one-to-one teaching and planned programme. Online costs a little less because there is no travel. We can help you decide on the free call.</p>`
+  <p>Both include the same personalised one-to-one teaching and planned programme. Online costs less because there is no travel. We can help you decide on the free call.</p>`
   :`<p>About ${money(p.rate)} per hour on average, ${money(p.weekly)} a week, or about ${money(p.monthly)} a month (an estimated monthly equivalent, not an instalment).</p>`;
  const altP=a=>both?`${money(priceFor(a.hours,a.weeks,"online").total)} online or ${money(priceFor(a.hours,a.weeks,"face").total)} face-to-face`:money(a.price.total);
  box.className="box res";box.innerHTML=`<p class="tag">${yr}</p><p class="tag">${r.subjects.join(" and ")}</p><p class="tag">${fmt}</p><h3 style="margin-top:0">${r.name}</h3>
