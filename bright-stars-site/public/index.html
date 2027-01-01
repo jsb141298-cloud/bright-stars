@@ -79,6 +79,7 @@ main a:not(.btn){color:#1f6896}
 .btn[disabled]{opacity:.45;cursor:default}.float{transition:opacity .2s,transform .2s}.float.away{opacity:0;pointer-events:none;transform:translateY(1rem)}
 @media (max-width:480px){.nav .btn{padding:.9rem 1.2rem}.float{right:.75rem;bottom:.75rem;padding:.75rem 1.1rem;font-size:.95rem}}
 .cc{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--navy);box-shadow:0 -4px 18px rgba(0,0,0,.25);padding:1rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap}.cc p{margin:0;max-width:60ch;font-size:.95rem}.ccb{display:flex;gap:.6rem}.cc[hidden]{display:none}body.ccOn .float{display:none}
+@media (min-width:830px){#sats{scroll-margin-top:5rem}}
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@ main a:not(.btn){color:#1f6896}
 <header><div class="wrap"><a class="logo" href="#top" aria-label="Bright Stars Learning home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FFBD45"/><path fill="#13334D" d="M20 6l4.1 9.4 10.2.9-7.7 6.7 2.3 10-8.9-5.3-8.9 5.3 2.3-10-7.7-6.7 10.2-.9z"/></svg>BRIGHT STARS LEARNING</a></div></header>
 
 <main id="top">
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap" id="contact">
   <h1>More confidence. Fewer ‘I can’t do it’ moments.</h1>
   <p>Personalised Maths and English tuition for children from Reception to Year 6. We get to know your child first, then shape every lesson around what they need, in a space where no question is a silly question.</p>
   <div class="acts"><a class="btn gold big" href="#finder">Find your child’s tuition plan</a><a class="btn line" id="wa2" target="_blank" rel="noopener">Book a free 15-minute call</a></div>
@@ -105,7 +106,7 @@ main a:not(.btn){color:#1f6896}
   <a class="btn gold" id="goOnline" href="?mode=online#finder">Find your child’s online plan</a>
 </div></div></section>
 
-<section id="finder"><div class="wrap"><h2 id="fTitle">Find your child’s tuition plan</h2><p><span id="fCount">Five quick questions</span>, about a minute. Get a personalised plan, schedule and price straight away. No email needed.</p>
+<section id="finder"><div class="wrap" id="tuition-finder"><h2 id="fTitle">Find your child’s tuition plan</h2><p><span id="fCount">Five quick questions</span>, about a minute. Get a personalised plan, schedule and price straight away. No email needed.</p>
 <p class="reassure"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>“The online lessons are well structured and interactive. It’s been a really convenient way for my child to receive extra support.” <span><strong>Zoe</strong>, parent of a Year 2 pupil</span></p>
 <div class="box" id="box" aria-live="polite"></div></div></section>
 
@@ -166,7 +167,7 @@ main a:not(.btn){color:#1f6896}
 <div class="cards">
  <div class="card"><h3>Early Learning</h3><p>Reception to Year 2: phonics, early reading, number bonds, addition and subtraction.</p></div>
  <div class="card"><h3>Building Confidence</h3><p>Years 3 to 5: times tables, fractions, arithmetic, comprehension, grammar and writing.</p></div>
- <div class="card"><h3>SATs Preparation</h3><p>Year 6: formal KS2 SATs preparation. Year 5: strengthening foundations for Year 6.</p></div>
+ <div class="card" id="sats"><h3>SATs Preparation</h3><p>Year 6: formal KS2 SATs preparation. Year 5: strengthening foundations for Year 6.</p></div>
 </div></div></section>
 
 <section class="pale" id="ways"><div class="wrap"><h2>Two ways to learn</h2>
@@ -180,9 +181,9 @@ main a:not(.btn){color:#1f6896}
 
 <section id="hub"><div class="wrap"><h2>Inside our online classroom</h2>
 <p>Online lessons take place in the Bright Stars Learning Hub, our own classroom built for primary Maths and English. Your child works through each lesson on screen while the tutor teaches live on Google Meet.</p>
-<div class="hub-row"><div class="hub-text"><h3>Lessons in small, clear steps</h3><p>Every lesson builds from a quick warm-up to visual explanations and worked examples. The tutor reveals one step at a time, so your child thinks it through first.</p></div>
+<div class="hub-row" id="maths"><div class="hub-text"><h3>Lessons in small, clear steps</h3><p>Every lesson builds from a quick warm-up to visual explanations and worked examples. The tutor reveals one step at a time, so your child thinks it through first.</p></div>
 <figure class="hub-shot"><img src="/img/lesson-worked.webp" width="1100" height="1004" loading="lazy" alt="A Year 4 Maths worked example in the Hub: a hundred square with some squares shaded, and the question What fraction of the hundred square is shaded?"><figcaption>Year 4 Maths: equivalent fractions and hundredths</figcaption></figure></div>
-<div class="hub-row"><div class="hub-text"><h3>Hands-on questions, every answer counted</h3><p>Your child shades shapes, builds sentences and answers questions, with a hint when they need one. Every answer is recorded, so we know exactly what to practise next.</p></div>
+<div class="hub-row" id="english"><div class="hub-text"><h3>Hands-on questions, every answer counted</h3><p>Your child shades shapes, builds sentences and answers questions, with a hint when they need one. Every answer is recorded, so we know exactly what to practise next.</p></div>
 <figure class="hub-shot"><img src="/img/lesson-y6-sentence.webp" width="1100" height="789" loading="lazy" alt="A Year 6 English activity in the Hub: word cards put in order to make the sentence The cat was chased by the dog, with the message Well done, that's right!"><figcaption>Year 6 English: the passive voice</figcaption></figure></div>
 <div class="hub-row"><div class="hub-text"><h3>Progress reports for parents</h3><p>You get clear reports on what your child has learned and what comes next, and we use them to keep adapting their plan. Topics not taught yet are never counted as weaknesses.</p></div>
 <figure class="hub-shot"><img src="/img/hub-report.webp" width="1000" height="665" loading="lazy" alt="The first page of an example termly progress report for a Year 4 pupil, showing lessons, assessments, homework and targets, and an overall progress summary."><figcaption>From an example report. Maya is a made-up pupil.</figcaption></figure></div>
@@ -320,7 +321,7 @@ $("#goOnline").onclick=e=>{e.preventDefault();const L0=QS(),cur=step<L0.length?L
  draw();$("#finder").scrollIntoView({behavior:"smooth",block:"start"});
  try{history.replaceState(null,"","?mode=online#finder")}catch(_){}};
 draw();
-if(location.hash==="#finder")requestAnimationFrame(()=>$("#finder").scrollIntoView({block:"start"}));
+if(["#finder","#tuition-finder","#maths","#english","#sats","#pricing","#contact"].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView({block:"start"}));
 
 // WhatsApp and phone click tracking (secondary events; never fires the lead conversion)
 function whereIs(a){if(a.id==="wa1")return "header";if(a.id==="wa2")return "hero";if(a.id==="wa3")return "floating";if(a.closest("#box"))return "results";if(a.closest("footer"))return "footer";return "page"}
